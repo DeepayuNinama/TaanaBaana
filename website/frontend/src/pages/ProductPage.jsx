@@ -259,7 +259,7 @@ export default function ProductPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 lg:items-start">
         {/* Left: Sticky Image Gallery (7 cols) */}
         <div className="lg:col-span-7 lg:sticky lg:top-28 space-y-4">
-          <div className="aspect-[3/4] lg:max-h-[72vh] w-full overflow-hidden bg-tb-light/50">
+          <div className="aspect-3/4 lg:max-h-[72vh] w-full overflow-hidden bg-tb-light/50">
             <img
               src={activeImage}
               alt={product.name}
@@ -274,7 +274,7 @@ export default function ProductPage() {
                   key={index}
                   type="button"
                   onClick={() => setActiveImage(imgUrl)}
-                  className={`aspect-[3/4] overflow-hidden border transition-all duration-300 ${
+                  className={`aspect-3/4 overflow-hidden border transition-all duration-300 ${
                     activeImage === imgUrl
                       ? 'border-tb-orange opacity-100'
                       : 'border-transparent opacity-60 hover:opacity-100'
@@ -317,7 +317,7 @@ export default function ProductPage() {
                     setSelectedSize(size);
                     setGeneratedOrder(null);
                   }}
-                  className={`min-w-[3rem] px-4 py-2.5 border text-sm font-medium transition-colors duration-300 ${
+                  className={`min-w-12 px-4 py-2.5 border text-sm font-medium transition-colors duration-300 ${
                     selectedSize === size
                       ? 'border-tb-dark bg-tb-dark text-tb-white'
                       : 'border-tb-brown/50 bg-tb-white text-tb-dark hover:border-tb-dark'

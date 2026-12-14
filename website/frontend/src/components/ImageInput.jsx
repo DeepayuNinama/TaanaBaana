@@ -170,7 +170,7 @@ export default function ImageInput({ label, value, onChange, required = false })
 
       {cameraOpen && (
         <div className="space-y-3">
-          <div className="overflow-hidden bg-tb-black aspect-[4/3] max-h-72 mx-auto">
+          <div className="overflow-hidden bg-tb-black aspect-4/3 max-h-72 mx-auto">
             <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
           </div>
           <div className="flex justify-center gap-3">

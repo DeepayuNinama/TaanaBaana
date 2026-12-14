@@ -292,7 +292,7 @@ export default function Dashboard() {
                   type="button"
                   onClick={() => toggleSize(size)}
                   aria-pressed={selected}
-                  className={`min-w-[3rem] px-4 py-2.5 border text-xs sm:text-sm font-medium transition-colors duration-200 ${
+                  className={`min-w-12 px-4 py-2.5 border text-xs sm:text-sm font-medium transition-colors duration-200 ${
                     selected
                       ? 'border-tb-dark bg-tb-dark text-tb-white'
                       : 'border-tb-brown/50 bg-tb-white text-tb-dark hover:border-tb-dark'

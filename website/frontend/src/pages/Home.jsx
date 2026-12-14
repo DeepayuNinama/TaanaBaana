@@ -50,7 +50,7 @@ export default function Home() {
               to={`/${kurti.slug}`}
               className="group block bg-tb-white border border-tb-brown/25 shadow-smooth hover:shadow-smooth-hover transition-all duration-500"
             >
-              <div className="aspect-[3/4] overflow-hidden bg-tb-light">
+              <div className="aspect-3/4 overflow-hidden bg-tb-light">
                 <img
                   src={kurti.heroImage}
                   alt={kurti.name}
