@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Color Palette */
+  --color-tb-dark: #4a413c;
+  --color-tb-light: #ebefee;
+  --color-tb-brown: #ccb499;
+  --color-tb-orange: #bb6c44;
+  --color-tb-black: #000000;
+  --color-tb-white: #ffffff;
+
+  /* Typography Families */
+  --font-main: "Epilogue", sans-serif;
+  --font-secondary: "Inter", sans-serif;
+
+  /* Generic Scalable Font Sizes */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 2rem;        /* 32px */
+  --text-4xl: 2.625rem;    /* 42px */
+
+  /* Zero Border Radius Tokens */
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-full: 0px;
+
+  /* Smooth Ambient Shadows */
+  --shadow-smooth: 0 10px 30px -12px rgba(74, 65, 60, 0.08);
+  --shadow-smooth-hover: 0 18px 40px -12px rgba(74, 65, 60, 0.14);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--color-tb-light);
+    color: var(--color-tb-dark);
+    font-family: var(--font-secondary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-tb-light);
+    color: var(--color-tb-dark);
+    font-family: var(--font-secondary);
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+
+  /* Default Heading Hierarchy (Main Font: Epilogue) */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--color-tb-dark);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.5vw, 2.625rem); /* 32px -> 42px */
+  }
+
+  h2 {
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem); /* 22px -> 28px */
+  }
+
+  h3 {
+    font-size: 1.125rem; /* 18px */
+  }
+
+  p {
+    font-family: var(--font-secondary);
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: var(--font-secondary);
+  }
+}
