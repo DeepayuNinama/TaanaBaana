@@ -534,7 +534,7 @@ export default function Dashboard() {
                 key={item._id}
                 className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0">
                   <img
                     src={item.heroImage}
                     alt={item.name}
@@ -542,7 +542,8 @@ export default function Dashboard() {
                       item.isArchived ? 'opacity-75' : ''
                     }`}
                   />
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1.5 min-w-0">
+                    {/* Tags Row: Code & Archive Status */}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-medium tracking-widest px-2 py-0.5 bg-tb-light border border-tb-brown/45 text-tb-dark">
                         #{item.productCode}
@@ -552,10 +553,14 @@ export default function Dashboard() {
                           Archived
                         </span>
                       )}
-                      <h3 className="font-main text-base font-medium text-tb-dark truncate">
-                        {item.name}
-                      </h3>
                     </div>
+
+                    {/* Product Name */}
+                    <h3 className="font-main text-base font-medium text-tb-dark truncate">
+                      {item.name}
+                    </h3>
+
+                    {/* Metadata */}
                     <p className="text-xs text-tb-dark/65">
                       {item.category} • ₹{item.price} • Sizes: {(item.sizes || []).join(', ')} •{' '}
                       {1 + (item.otherImages?.length || 0)} photo(s)

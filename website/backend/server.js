@@ -26,7 +26,7 @@ app.use(
         callback(new Error('Not allowed by CORS'));
       }
     },
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
@@ -55,7 +55,7 @@ async function connectDB() {
   await cachedPromise;
 }
 
-// Ensure DB is connected before any product route runs
+// Ensure DB is connected before any /api/products route runs
 app.use('/api/products', async (req, res, next) => {
   try {
     await connectDB();
@@ -93,14 +93,28 @@ const verifyAdmin = (req, res, next) => {
   }
 };
 
+// Optional check to identify authenticated admin on public GET routes
+const isRequestFromAdmin = (req) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return false;
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    return decoded.email === ALLOWED_ADMIN;
+  } catch {
+    return false;
+  }
+};
+
 // --- PUBLIC ROUTES ---
 
-// Get all kurtis
+// Get all kurtis (excludes archived items for customers)
 app.get('/api/products', async (req, res) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 });
+    const showAll = req.query.includeArchived === 'true' && isRequestFromAdmin(req);
+    const filter = showAll ? {} : { isArchived: { $ne: true } };
+    const products = await Product.find(filter).sort({ createdAt: -1 });
 
-    // Ensure any older product without a 4-digit code receives one
     for (const item of products) {
       if (!item.productCode) {
         item.productCode = await generateUniqueProductCode();
@@ -114,11 +128,13 @@ app.get('/api/products', async (req, res) => {
   }
 });
 
-// Get single kurti by slug
+// Get single kurti by slug (blocks archived items from customers)
 app.get('/api/products/:slug', async (req, res) => {
   try {
     const product = await Product.findOne({ slug: req.params.slug });
-    if (!product) return res.status(404).json({ message: 'Kurti not found' });
+    if (!product || (product.isArchived && !isRequestFromAdmin(req))) {
+      return res.status(404).json({ message: 'Kurti not found' });
+    }
 
     if (!product.productCode) {
       product.productCode = await generateUniqueProductCode();
@@ -176,6 +192,25 @@ app.post('/api/products', verifyAdmin, async (req, res) => {
     res.status(201).json(saved);
   } catch (err) {
     console.error('Error saving product:', err);
+    res.status(400).json({ message: err.message });
+  }
+});
+
+// Archive / Unarchive Kurti (Protected)
+app.patch('/api/products/:id/archive', verifyAdmin, async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ message: 'Kurti not found' });
+
+    product.isArchived =
+      typeof req.body.isArchived === 'boolean'
+        ? req.body.isArchived
+        : !product.isArchived;
+
+    const updated = await product.save();
+    res.json(updated);
+  } catch (err) {
+    console.error('Error archiving product:', err);
     res.status(400).json({ message: err.message });
   }
 });

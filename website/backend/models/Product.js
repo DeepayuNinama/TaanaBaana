@@ -47,6 +47,10 @@ const productSchema = new mongoose.Schema(
         message: 'A product can have at most 10 additional images.',
       },
     },
+    isArchived: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
