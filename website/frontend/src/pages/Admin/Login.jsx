@@ -1,3 +1,4 @@
+import { API_URL } from '../../config/api';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -14,7 +15,7 @@ export default function Login() {
     if (!token) return;
 
     axios
-      .get('http://localhost:5000/api/admin/verify', {
+      .get(`${API_URL}/api/admin/verify`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -29,7 +30,7 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/admin/login', {
+      const res = await axios.post(`${API_URL}/api/admin/login`, {
         email,
         password,
       });

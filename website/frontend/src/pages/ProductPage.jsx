@@ -1,3 +1,4 @@
+import { API_URL } from '../config/api';
 import { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -111,7 +112,7 @@ export default function ProductPage() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/products/${slug}`)
+      .get(`${API_URL}/api/products/${slug}`)
       .then((res) => {
         setProduct(res.data);
         setActiveImage(res.data.heroImage);

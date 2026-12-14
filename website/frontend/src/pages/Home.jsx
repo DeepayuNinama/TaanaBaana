@@ -1,3 +1,5 @@
+import { API_URL } from '../config/api';
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
@@ -8,7 +10,7 @@ export default function Home() {
 
   useEffect(() => {
     axios
-      .get('http://localhost:5000/api/products')
+      .get(`${API_URL}/api/products`)
       .then((res) => setProducts(res.data))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));

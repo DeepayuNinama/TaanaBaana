@@ -1,3 +1,4 @@
+import { API_URL } from '../config/api';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import axios from 'axios';
@@ -14,7 +15,7 @@ export default function ProtectedRoute({ children }) {
     }
 
     axios
-      .get('http://localhost:5000/api/admin/verify', {
+      .get(`${API_URL}/api/admin/verify`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {

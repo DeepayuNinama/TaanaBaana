@@ -1,3 +1,4 @@
+import { API_URL } from '../../config/api';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -35,7 +36,7 @@ export default function Dashboard() {
 
   const fetchProducts = () => {
     axios
-      .get('http://localhost:5000/api/products')
+      .get(`${API_URL}/api/products`)
       .then((res) => setProducts(res.data))
       .catch((err) => console.error(err));
   };
@@ -119,7 +120,7 @@ export default function Dashboard() {
     try {
       if (editingProduct) {
         const res = await axios.put(
-          `http://localhost:5000/api/products/${editingProduct._id}`,
+          `${API_URL}/api/products/${editingProduct._id}`,
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -128,7 +129,7 @@ export default function Dashboard() {
         );
         setEditingProduct(null);
       } else {
-        const res = await axios.post('http://localhost:5000/api/products', payload, {
+        const res = await axios.post(`${API_URL}/api/products`, payload, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setStatusBanner(
@@ -148,7 +149,7 @@ export default function Dashboard() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/products/${id}`, {
+      await axios.delete(`${API_URL}/api/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (editingProduct?._id === id) {

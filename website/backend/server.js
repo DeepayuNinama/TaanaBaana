@@ -10,22 +10,60 @@ dotenv.config();
 const app = express();
 const ALLOWED_ADMIN = 'taanabaana.dev@gmail.com';
 
-// Middleware
+// CORS: allow local Vite dev servers + deployed Vercel frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  process.env.FRONTEND_URL?.replace(/\/$/, ''),
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
+
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ limit: '20mb', extended: true }));
 
-// Connect to MongoDB Atlas
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log('Connected to MongoDB Atlas'))
-  .catch((err) => console.error('MongoDB connection error:', err));
+// Cache MongoDB Atlas connection across Vercel serverless invocations
+let cachedPromise = null;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!cachedPromise) {
+    cachedPromise = mongoose
+      .connect(process.env.MONGO_URI)
+      .then((conn) => {
+        console.log('Connected to MongoDB Atlas');
+        return conn;
+      })
+      .catch((err) => {
+        cachedPromise = null;
+        console.error('MongoDB connection error:', err);
+        throw err;
+      });
+  }
+  await cachedPromise;
+}
+
+// Ensure DB is connected before any product route runs
+app.use('/api/products', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch {
+    res.status(500).json({ message: 'Database connection failed' });
+  }
+});
 
 // Generate a unique 4-digit product code (1000 - 9999)
 async function generateUniqueProductCode() {
@@ -197,5 +235,14 @@ app.delete('/api/products/:id', verifyAdmin, async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Backend running on http://localhost:${PORT}`));
+// Start local server only when not running on Vercel
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => console.log(`Backend running on http://localhost:${PORT}`));
+    })
+    .catch(() => process.exit(1));
+}
+
+export default app;
