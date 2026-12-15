@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 
 // Edit cycling words and timing here
@@ -58,7 +59,7 @@ export default function Preloader({ isLoading, variant }) {
           cleanupTimer = setTimeout(() => {
             setPhase('hidden');
             isFirstMountRef.current = false;
-          }, 600);
+          }, 650);
         }
       }, remaining);
     }
@@ -94,15 +95,10 @@ export default function Preloader({ isLoading, variant }) {
     };
   }, [phase]);
 
-  if (phase === 'hidden') {
+  if (phase === 'hidden' || typeof document === 'undefined') {
     return null;
   }
 
-  // Curtain transform:
-  // - On cold initial load of Home, backdrop covers viewport immediately (no flash of unloaded content)
-  //   while the wordmark rises smoothly from below.
-  // - On route transitions / inner pages, curtain slides in from bottom (translate-y-full -> 0)
-  //   and exits upward (0 -> -translate-y-full).
   const isColdHomeMount = isFirstMountRef.current && mode === 'home';
 
   let curtainTransform = 'translate-y-0';
@@ -117,17 +113,17 @@ export default function Preloader({ isLoading, variant }) {
     (mode === 'home' && phase === 'exiting') ||
     (mode === 'page' && phase === 'exiting');
 
-  return (
+  return createPortal(
     <div
       role="status"
       aria-live="polite"
       aria-label="Loading Taana Baana"
-      className={`fixed inset-0 z-50 pointer-events-auto transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${curtainTransform}`}
+      className={`fixed inset-0 w-screen h-screen min-h-dvh z-[9999] pointer-events-auto transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${curtainTransform}`}
     >
-      {/* Solid Dark Brown Backdrop (fades out on Home merge; slides up on other pages) */}
+      {/* Solid Dark Brown Backdrop covering 100% of viewport */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-tb-dark transition-opacity duration-550 ease-out ${
+        className={`absolute inset-0 w-full h-full bg-tb-dark transition-opacity duration-500 ease-out ${
           isBgFading ? 'opacity-0' : 'opacity-100'
         }`}
       />
@@ -135,7 +131,7 @@ export default function Preloader({ isLoading, variant }) {
       {mode === 'home' ? (
         /* HOME LANDING PRELOADER: Exact coordinate & typography match with Hero.jsx */
         <div
-          className={`relative z-10 pt-20 h-full w-full transition-opacity duration-350 ease-out ${
+          className={`relative z-10 pt-20 h-full w-full transition-opacity duration-300 ease-out ${
             isTextExiting ? 'opacity-0' : 'opacity-100'
           }`}
         >
@@ -187,6 +183,7 @@ export default function Preloader({ isLoading, variant }) {
           </div>
         </div>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }

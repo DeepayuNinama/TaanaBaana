@@ -2,7 +2,7 @@ import { API_URL } from '../config/api';
 import { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-
+import Preloader from '../components/Preloader';
 import Suggested from '../components/Suggested';
 import {
   Copy,
@@ -243,6 +243,7 @@ export default function ProductPage() {
 
   return (
     <div className="space-y-8 bg-tb-white">
+      
       <Link
         to="/"
         className="inline-block text-xs uppercase tracking-[0.16em] text-tb-dark/70 hover:text-tb-orange transition-colors duration-300"

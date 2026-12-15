@@ -112,3 +112,24 @@
     transform: translateY(0);
   }
 }
+
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+/* Hide scrollbars globally while preserving scroll behavior */
+html,
+body,
+* {
+  -ms-overflow-style: none; /* IE and legacy Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera, and Chromium Edge */
+  width: 0;
+  height: 0;
+}

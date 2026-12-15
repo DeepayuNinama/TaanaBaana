@@ -115,19 +115,19 @@ export default function Footer() {
           src={FOOTER_BG_IMAGE}
           alt=""
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 w-full h-[512px] object-cover object-center rotate-180 pointer-events-none select-none"
+          className="absolute -inset-x-px bottom-0 w-[calc(100%+2px)] max-w-none h-[512px] object-cover object-center rotate-180 pointer-events-none select-none"
         />
 
         {/* Smooth Top White Fade */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-tb-white via-tb-white/85 to-transparent pointer-events-none"
+          className="absolute -inset-x-px top-0 h-72 bg-gradient-to-b from-tb-white via-tb-white/85 to-transparent pointer-events-none"
         />
 
         {/* Subtle Bottom Contrast Overlay for Copyright Text */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-tb-dark/55 to-transparent pointer-events-none"
+          className="absolute -inset-x-px bottom-0 h-28 bg-gradient-to-t from-tb-dark/55 to-transparent pointer-events-none"
         />
 
         {/* Foreground Content */}
