@@ -18,10 +18,13 @@ import ImageInput from '../../components/ImageInput';
 
 const PRESET_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', 'Free Size'];
 
+
 export default function Dashboard() {
+
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const token = localStorage.getItem('tb_admin_token');
-  const [products, setProducts] = useState([]);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
@@ -57,17 +60,20 @@ export default function Dashboard() {
     }
   };
 
-  const fetchProducts = () => {
-    axios
-      .get(`${API_URL}/api/products?includeArchived=true`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then((res) => setProducts(res.data))
-      .catch((err) => {
-        handleAuthError(err);
-        console.error(err);
-      });
-  };
+  // 2. Inside your existing product-fetching function / useEffect
+const fetchProducts = async () => {
+  setLoading(true);
+  try {
+    const res = await axios.get(`${API_URL}/api/products`, {
+      headers: { Authorization: `Bearer ${token}` }, // keep your existing endpoint & headers
+    });
+    setProducts(res.data);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchProducts();
@@ -305,8 +311,7 @@ export default function Dashboard() {
       {/* Top Bar */}
       <div className="flex flex-wrap justify-between items-end gap-4 border-b border-tb-brown/35 pb-6">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-[0.2em] text-tb-orange">Studio Dashboard</p>
-          <h2>Manage Kurti Catalog</h2>
+          <h2 className="font-bold">Kurti Catalog</h2>
           <p className="text-xs text-tb-dark/60">taanabaana.dev@gmail.com</p>
         </div>
         <button
@@ -610,7 +615,7 @@ export default function Dashboard() {
         {/* Catalog Inventory Title on Top */}
         <div>
           <h3 className="font-main text-base uppercase tracking-[0.16em] text-tb-dark">
-            Catalog Inventory ({filteredProducts.length})
+            Catalog Inventory {loading ? '' : `(${filteredProducts.length})`}
           </h3>
         </div>
 
@@ -646,7 +651,13 @@ export default function Dashboard() {
                 showArchived ? 'text-tb-orange' : 'text-tb-dark'
               }`}
             >
-              {showArchived ? `Archived (${archivedCount})` : `Live (${liveCount})`}
+              {showArchived
+                ? loading
+                  ? 'Archived'
+                  : `Archived (${archivedCount})`
+                : loading
+                  ? 'Live'
+                  : `Live (${liveCount})`}
             </span>
 
             {/* Desktop left label */}
@@ -655,7 +666,7 @@ export default function Dashboard() {
                 !showArchived ? 'text-tb-dark font-semibold' : 'text-tb-dark/50'
               }`}
             >
-              Live ({liveCount})
+              {loading ? 'Live' : `Live (${liveCount})`}
             </span>
 
             <button
@@ -683,14 +694,48 @@ export default function Dashboard() {
                 showArchived ? 'text-tb-orange font-semibold' : 'text-tb-dark/50'
               }`}
             >
-              Archived ({archivedCount})
+              {loading ? 'Archived' : `Archived (${archivedCount})`}
             </span>
           </div>
         </div>
 
         {/* Product List */}
         <div className="bg-tb-white border border-tb-brown/30 shadow-smooth divide-y divide-tb-brown/25">
-          {filteredProducts.length === 0 ? (
+          {loading ? (
+            Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                aria-hidden="true"
+                className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4"
+              >
+                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                  {/* Cover Thumbnail Skeleton */}
+                  <div className="w-14 h-20 bg-tb-light animate-pulse shrink-0" />
+
+                  <div className="space-y-2 min-w-0 flex-1">
+                    {/* Product Code Tag Skeleton */}
+                    <div className="h-5 w-16 bg-tb-light border border-tb-brown/25 animate-pulse" />
+
+                    {/* Kurti Name Skeleton */}
+                    <div className="h-5 w-40 sm:w-64 max-w-full bg-tb-light animate-pulse" />
+
+                    {/* Metadata Skeleton */}
+                    <div className="h-3.5 w-32 sm:w-48 max-w-full bg-tb-light/80 animate-pulse" />
+                  </div>
+                </div>
+
+                {/* Mobile Action Skeleton */}
+                <div className="sm:hidden shrink-0 w-9 h-9 border border-tb-brown/30 bg-tb-light/40 animate-pulse" />
+
+                {/* Desktop Action Skeletons */}
+                <div className="hidden sm:flex items-center gap-5 shrink-0">
+                  <div className="h-3.5 w-16 bg-tb-light animate-pulse" />
+                  <div className="h-3.5 w-12 bg-tb-light animate-pulse" />
+                  <div className="h-3.5 w-12 bg-tb-light animate-pulse" />
+                </div>
+              </div>
+            ))
+          ) : filteredProducts.length === 0 ? (
             <div className="p-8 text-center text-sm text-tb-dark/60">
               {searchQuery.trim()
                 ? `No ${showArchived ? 'archived' : 'live'} kurtis match "${searchQuery}".`
@@ -732,8 +777,7 @@ export default function Dashboard() {
 
                     {/* Metadata */}
                     <p className="text-xs text-tb-dark/65">
-                      {item.category} • ₹{item.price} • Sizes: {(item.sizes || []).join(', ')} •{' '}
-                      {1 + (item.otherImages?.length || 0)} photo(s)
+                      {item.category} • ₹{item.price} • {1 + (item.otherImages?.length || 0)} photo(s)
                     </p>
                   </div>
                 </div>

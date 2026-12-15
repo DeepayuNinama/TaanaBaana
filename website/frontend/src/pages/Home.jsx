@@ -31,26 +31,19 @@ export default function Home() {
       <div id="collection" className="scroll-mt-28 space-y-16 pt-4">
         {/* Spacious Editorial Header */}
         <section className="max-w-2xl space-y-4">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-tb-orange">
-            Curated Edit
-          </p>
-          <h1>Handcrafted Kurti Collection</h1>
-          <p className="text-tb-dark/75">
+          <h1 className="font-bold">Handcrafted Kurti Collection</h1>
+          <p className="text-tb-dark/75 -mt-4">
             Breathable weaves, clean silhouettes, and understated craft designed for everyday ease.
           </p>
         </section>
 
         {/* Minimal Product Grid */}
-        {loading ? (
-          <div className="py-24 text-center text-sm tracking-widest uppercase text-tb-dark/60">
-            Loading collection...
-          </div>
-        ) : products.length === 0 ? (
+        {!loading && products.length === 0 ? (
           <div className="bg-tb-white p-16 text-center border border-tb-brown/30 shadow-smooth">
             <p className="text-tb-dark/70">No kurtis in the catalog yet.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-10">
             {products.map((kurti) => (
               <Link
                 key={kurti._id}
@@ -64,15 +57,15 @@ export default function Home() {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                 </div>
-                <div className="p-6 space-y-2">
-                  <p className="text-xs uppercase tracking-[0.16em] text-tb-dark/60">
+                <div className="p-3.5 sm:p-5 lg:p-6 space-y-1.5 sm:space-y-2">
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-tb-dark/60 truncate">
                     {kurti.category}
                   </p>
-                  <div className="flex justify-between items-baseline gap-4">
-                    <h3 className="font-main font-medium text-tb-dark group-hover:text-tb-orange transition-colors duration-300">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4">
+                    <h3 className="font-main text-sm sm:text-base font-medium text-tb-dark group-hover:text-tb-orange transition-colors duration-300 line-clamp-1">
                       {kurti.name}
                     </h3>
-                    <span className="text-sm font-medium text-tb-black shrink-0">
+                    <span className="text-xs sm:text-sm font-medium text-tb-black shrink-0">
                       ₹{kurti.price}
                     </span>
                   </div>
