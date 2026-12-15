@@ -2,6 +2,8 @@ import { API_URL } from '../config/api';
 import { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+
+import Suggested from '../components/Suggested';
 import {
   Copy,
   Check,
@@ -29,21 +31,16 @@ const PRODUCT_POLICIES = [
         </p>
         <ol className="list-decimal pl-5 space-y-1.5">
           <li>
-            <span className="font-medium text-tb-dark">Soaking:</span> Use a small amount of mild
-            detergent in cold water. Soak the garment for about five minutes, then wash
-            immediately. Wash with similar colors.
+            <span className="font-medium text-tb-dark">Hand Wash Gentaly:</span> Machine wash and dry cleaning are no-no.
           </li>
           <li>
-            <span className="font-medium text-tb-dark">Rinsing:</span> Rinse thoroughly in cold
-            water several times to ensure all detergent is removed.
+            <span className="font-medium text-tb-dark">Cold water</span> Use cold waster with a mild detergent - keep it soft and simple
           </li>
           <li>
-            <span className="font-medium text-tb-dark">Drying:</span> Turn the garment inside out
-            and dry it in the shade.
+            <span className="font-medium text-tb-dark">Do Not:</span> Do not soak for more than 5 minute - preserve the texture and color
           </li>
           <li>
-            <span className="font-medium text-tb-dark">Ironing:</span> Steam or iron on the reverse
-            side to maintain the fabric’s natural texture.
+            <span className="font-medium text-tb-dark">Rinse Gentaly</span> with your hands - avoid scrubbing or using brush.
           </li>
         </ol>
       </div>
@@ -73,9 +70,7 @@ const PRODUCT_POLICIES = [
     icon: RotateCcw,
     content: (
       <p className="text-sm text-tb-dark/75 leading-relaxed">
-        As all our pieces are made to order, we do not offer returns or exchanges. However, if you
-        receive a damaged product, please contact us within 48 hours of delivery with the details.
-        Our team will respond within 12-24 hours and assist you with the exchange process.
+        Currently, e don't offer returns or exchanges unless there's a defect from our side. We appreciate your understanding and hope to include this option soon.
       </p>
     ),
   },
@@ -300,7 +295,12 @@ export default function ProductPage() {
               </p>
             </div>
             <h1>{product.name}</h1>
-            <p className="text-xl font-medium text-tb-black pt-1">₹{product.price}</p>
+            <div className="space-y-1 pt-1">
+              <p className="text-xl font-medium text-tb-black">₹{product.price}</p>
+              <p className="text-xs text-tb-dark/65">
+                Shipping charge 40 rupee for Ahmedabad &amp; 95 rupee for other cities
+              </p>
+            </div>
           </div>
 
           {/* Size Selector (Above Place Order Button) */}
@@ -657,6 +657,9 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+                  <Suggested currentProductId={product._id} currentSlug={slug} />
     </div>
+
+    
   );
 }

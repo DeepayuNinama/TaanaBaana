@@ -44,43 +44,45 @@ export default function Login() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-12 bg-tb-white p-10 border border-tb-brown/35 shadow-smooth space-y-6">
-      <div className="space-y-1 text-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-tb-orange">Studio Access</p>
-        <h2>Taana Baana Admin</h2>
-      </div>
-
-      {error && (
-        <div className="p-3 border border-tb-orange/40 bg-tb-light text-tb-orange text-sm text-center">
-          {error}
+    <div className="w-full bg-tb-white py-12 px-4">
+      <div className="max-w-md mx-auto space-y-6">
+        <div className="space-y-1 text-center">
+          <p className="text-xs uppercase tracking-[0.2em] text-tb-orange">Admin access</p>
+          <h2>Taana Baana</h2>
         </div>
-      )}
 
-      <form onSubmit={handleLogin} className="space-y-4">
-        <input
-          type="email"
-          placeholder="Admin Email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-3 bg-tb-light/50 border border-tb-brown/50 text-sm focus:outline-none focus:border-tb-dark transition-colors"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full px-4 py-3 bg-tb-light/50 border border-tb-brown/50 text-sm focus:outline-none focus:border-tb-dark transition-colors"
-        />
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full bg-tb-dark hover:bg-tb-orange text-tb-white py-3.5 text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 disabled:opacity-50"
-        >
-          {submitting ? 'Signing in...' : 'Sign In'}
-        </button>
-      </form>
+        {error && (
+          <div className="p-3 border border-tb-orange/40 bg-tb-light text-tb-orange text-sm text-center">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <input
+            type="email"
+            placeholder="Admin Email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-3 bg-tb-light/50 border border-tb-brown/50 text-sm focus:outline-none focus:border-tb-dark transition-colors"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-3 bg-tb-light/50 border border-tb-brown/50 text-sm focus:outline-none focus:border-tb-dark transition-colors"
+          />
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full bg-tb-dark hover:bg-tb-orange text-tb-white py-3.5 text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 disabled:opacity-50"
+          >
+            {submitting ? 'Signing in...' : 'Sign In'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

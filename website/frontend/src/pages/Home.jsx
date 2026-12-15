@@ -3,6 +3,7 @@ import { API_URL } from '../config/api';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import Testimonial from '../components/Testimonial';
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -18,20 +19,17 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="py-32 text-center text-sm tracking-widest uppercase text-tb-dark/60">
+      <div className="bg-tb-white py-32 text-center text-sm tracking-widest uppercase text-tb-dark/60">
         Loading collection...
       </div>
     );
   }
 
   return (
-    <div className="space-y-16">
+    <div className="bg-tb-white space-y-16">
       {/* Spacious Editorial Header */}
       <section className="max-w-2xl space-y-4">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-tb-orange">
-          Curated Edit
-        </p>
-        <h1>Handcrafted Kurti Collection</h1>
+        <h1 className="font-bold">Kurti Collection</h1>
         <p className="text-tb-dark/75">
           Breathable weaves, clean silhouettes, and understated craft designed for everyday ease.
         </p>
@@ -74,6 +72,11 @@ export default function Home() {
           ))}
         </div>
       )}
+
+      {/* Customer Testimonials */}
+      <div className="w-screen relative left-1/2 -translate-x-1/2">
+        <Testimonial />
+      </div>
     </div>
   );
 }
