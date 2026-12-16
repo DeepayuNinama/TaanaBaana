@@ -4,7 +4,7 @@ import { Plus, X, Trash2, Eye, Pencil, RotateCcw } from 'lucide-react';
 const DEFAULT_SIZE_GUIDE = {
   unit: 'in',
   note: 'All measurements are garment measurements. For a relaxed fit, choose one size up.',
-  columns: ['Size', 'Bust', 'Waist', 'Hip', 'Kurti Length'],
+  columns: ['Size', 'Bust', 'Waist', 'Hip', 'Length'],
   rows: [
     ['XS', '34', '30', '36', '44'],
     ['S', '36', '32', '38', '44'],

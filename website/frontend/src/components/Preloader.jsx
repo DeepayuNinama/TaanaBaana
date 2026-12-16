@@ -6,6 +6,10 @@ import { useLocation } from 'react-router-dom';
 const CYCLING_WORDS = ['Hand', 'Crafted', 'Curated', 'Kurti', 'Collection'];
 const WORD_INTERVAL_MS = 240; // Split-second word cadence for inner pages
 const MIN_DISPLAY_MS = 750; // Ensures smooth entrance before exit transition
+const COMPLETION_SWEEP_MS = 280; // Time for progress ring to visibly finish 100%
+
+const CIRCLE_RADIUS = 19;
+const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * CIRCLE_RADIUS;
 
 const SCROLL_KEYS = new Set([
   'ArrowUp',
@@ -17,6 +21,48 @@ const SCROLL_KEYS = new Set([
   ' ',
 ]);
 
+function CircularProgress({ progress }) {
+  const clamped = Math.min(100, Math.max(0, Math.round(progress)));
+  const strokeDashoffset =
+    CIRCLE_CIRCUMFERENCE * (1 - Math.min(100, Math.max(0, progress)) / 100);
+
+  return (
+    <div className="relative w-11 h-11 flex items-center justify-center">
+      <svg
+        className="w-full h-full -rotate-90"
+        viewBox="0 0 44 44"
+        aria-hidden="true"
+      >
+        {/* Subtle Track Ring */}
+        <circle
+          cx="22"
+          cy="22"
+          r={CIRCLE_RADIUS}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-tb-white/20"
+        />
+        {/* Active Progress Arc */}
+        <circle
+          cx="22"
+          cy="22"
+          r={CIRCLE_RADIUS}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeDasharray={CIRCLE_CIRCUMFERENCE}
+          strokeDashoffset={strokeDashoffset}
+          className="text-tb-orange"
+        />
+      </svg>
+      <span className="absolute font-main text-[10px] font-medium tracking-tight text-tb-white/90 tabular-nums">
+        {clamped}%
+      </span>
+    </div>
+  );
+}
+
 export default function Preloader({ isLoading, variant }) {
   const location = useLocation();
   const mode = variant || (location.pathname === '/' ? 'home' : 'page');
@@ -24,6 +70,7 @@ export default function Preloader({ isLoading, variant }) {
   // Phases: 'hidden' | 'entering' | 'active' | 'merging' | 'exiting'
   const [phase, setPhase] = useState(() => (isLoading ? 'entering' : 'hidden'));
   const [wordIndex, setWordIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   const loadStartRef = useRef(isLoading ? Date.now() : 0);
   const isFirstMountRef = useRef(true);
@@ -38,6 +85,7 @@ export default function Preloader({ isLoading, variant }) {
     if (isLoading) {
       loadStartRef.current = Date.now();
       setWordIndex(0);
+      setProgress(0);
       setPhase('entering');
 
       // Trigger smooth upward slide-in on next animation frame
@@ -48,7 +96,10 @@ export default function Preloader({ isLoading, variant }) {
       });
     } else if (phase !== 'hidden') {
       const elapsed = Date.now() - loadStartRef.current;
-      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      const remaining = Math.max(
+        COMPLETION_SWEEP_MS,
+        MIN_DISPLAY_MS - elapsed
+      );
 
       exitDelayTimer = setTimeout(() => {
         if (mode === 'home') {
@@ -81,6 +132,39 @@ export default function Preloader({ isLoading, variant }) {
       if (cleanupTimer) clearTimeout(cleanupTimer);
     };
   }, [isLoading, mode]);
+
+  // Smooth frame-rate-independent 0% -> 100% progress animation
+  useEffect(() => {
+    if (phase === 'hidden') return;
+
+    let rafId = null;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      setProgress((prev) => {
+        if (isLoading) {
+          // Ease steadily up to 92% while waiting on API response
+          const target = 92;
+          const factor = 1 - Math.exp(-dt * 0.0024);
+          return prev + (target - prev) * factor;
+        }
+        // Finish smoothly to 100% once data arrives
+        if (prev >= 99.6) return 100;
+        const factor = 1 - Math.exp(-dt * 0.015);
+        return prev + (100 - prev) * factor;
+      });
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isLoading, phase]);
 
   // Split-second word loop for non-home pages
   useEffect(() => {
@@ -199,7 +283,7 @@ export default function Preloader({ isLoading, variant }) {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading Taana Baana"
+      aria-label={`Loading Taana Baana ${Math.round(progress)}%`}
       className={`fixed inset-0 w-screen h-screen min-h-dvh z-[9999] pointer-events-auto touch-none overscroll-none select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${curtainTransform}`}
     >
       {/* Solid Dark Brown Backdrop covering 100% of viewport */}
@@ -217,9 +301,18 @@ export default function Preloader({ isLoading, variant }) {
             isTextExiting ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <div className="relative h-[calc(100vh-5rem)] min-h-[640px] w-full px-3 sm:px-4 md:px-6">
+          <div className="relative h-[calc(100svh-5rem)] min-h-[520px] md:h-[calc(100vh-5rem)] md:min-h-[640px] w-full px-3 sm:px-4 md:px-6">
+            {/* Centered Small Circular Progress Ring */}
             <div
-              className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-20 sm:bottom-24 md:bottom-8 select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute left-1/2 top-[24%] sm:top-[26%] md:top-[38%] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ease-out ${
+                isBgFading || phase === 'entering' ? 'opacity-0' : 'opacity-100'
+              }`}
+            >
+              <CircularProgress progress={progress} />
+            </div>
+
+            <div
+              className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-36 sm:bottom-40 md:bottom-8 select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 phase === 'entering'
                   ? 'translate-y-12 opacity-0'
                   : 'translate-y-0 opacity-100'
@@ -245,9 +338,9 @@ export default function Preloader({ isLoading, variant }) {
           </div>
         </div>
       ) : (
-        /* OTHER PAGES PRELOADER: Split-second looping editorial words */
+        /* OTHER PAGES PRELOADER: Split-second looping editorial words + progress circle */
         <div
-          className={`relative z-10 h-full w-full flex flex-col items-center justify-center px-6 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative z-10 h-full w-full flex flex-col items-center justify-center gap-6 px-6 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === 'entering'
               ? 'translate-y-10 opacity-0'
               : isTextExiting
@@ -263,6 +356,8 @@ export default function Preloader({ isLoading, variant }) {
               {CYCLING_WORDS[wordIndex]}
             </span>
           </div>
+
+          <CircularProgress progress={progress} />
         </div>
       )}
     </div>,

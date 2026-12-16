@@ -123,7 +123,7 @@ export default function Hero({ targetId = 'collection' }) {
   return (
     <section
       aria-label="Taana Baana Hero"
-      className="relative w-full h-[calc(100vh-5rem)] min-h-[640px] bg-tb-white overflow-hidden"
+      className="relative w-full h-[calc(100svh-5rem)] min-h-[520px] md:h-[calc(100vh-5rem)] md:min-h-[640px] bg-tb-white overflow-hidden"
     >
       {/* Fixed Cloth Texture Background (rotated 180deg matching Footer) */}
       <img
@@ -136,7 +136,7 @@ export default function Hero({ targetId = 'collection' }) {
       {/* Top White Fade (blends seamlessly into the white Navbar) */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-52 sm:h-60 bg-gradient-to-b from-tb-white via-tb-white/80 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-36 sm:h-44 md:h-60 bg-gradient-to-b from-tb-white via-tb-white/80 to-transparent pointer-events-none"
       />
 
       {/* Subtle Bottom Warm Contrast Scrim for Crisp White Typography */}
@@ -147,8 +147,8 @@ export default function Hero({ targetId = 'collection' }) {
 
       {/* Full-Width Foreground Layer with Minimal X Margin */}
       <div className="relative z-10 h-full w-full px-3 sm:px-4 md:px-6">
-        {/* 1. Stationary Quote: centered in middle on mobile; right-aligned above title on desktop */}
-        <div className="absolute inset-x-3 sm:inset-x-4 md:inset-x-6 top-[29%] sm:top-[30%] md:top-auto md:bottom-[calc(228px+14.5vw)] flex justify-center md:justify-end pointer-events-none">
+        {/* 1. Stationary Quote: positioned cleanly above elevated title on mobile; right-aligned above title on desktop */}
+        <div className="absolute inset-x-3 sm:inset-x-4 md:inset-x-6 top-[16%] sm:top-[18%] md:top-auto md:bottom-[calc(228px+14.5vw)] flex justify-center md:justify-end pointer-events-none">
           <blockquote className="font-main text-xl sm:text-2xl md:text-3xl font-bold text-tb-white leading-tight text-center md:text-left md:mr-6 lg:mr-10 drop-shadow-[0_2px_14px_rgba(74,65,60,0.3)]">
             {QUOTE_LINES.map((line, index) => (
               <span key={index} className="block">
@@ -158,11 +158,11 @@ export default function Hero({ targetId = 'collection' }) {
           </blockquote>
         </div>
 
-        {/* 2. Brand Title: elevated on mobile to pair with middle quote; full-width inside viewport on desktop */}
+        {/* 2. Brand Title: elevated upward on mobile so it clears bottom chrome; full-width at bottom on desktop */}
         <div
-          className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-20 sm:bottom-24 md:bottom-8 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform select-none ${
+          className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-36 sm:bottom-40 md:bottom-8 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform select-none ${
             isRevealed
-              ? '-translate-y-[150px] sm:-translate-y-[160px] md:-translate-y-[168px]'
+              ? '-translate-y-[44px] sm:-translate-y-[48px] md:-translate-y-[168px]'
               : 'translate-y-0'
           }`}
         >
@@ -186,7 +186,7 @@ export default function Hero({ targetId = 'collection' }) {
 
         {/* 3. Revealed Sub-Headline & Collection CTA */}
         <div
-          className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-0 pb-14 sm:pb-16 md:pb-11 flex flex-col items-center md:items-start gap-5 sm:gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          className={`absolute inset-x-3 sm:inset-x-4 md:inset-x-6 bottom-0 pb-9 sm:pb-12 md:pb-11 flex flex-col items-center md:items-start gap-4 sm:gap-5 md:gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
             isRevealed
               ? 'opacity-100 translate-y-0 pointer-events-auto'
               : 'opacity-0 translate-y-12 pointer-events-none'
