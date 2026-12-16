@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 
 // Edit cycling words and timing here
-const CYCLING_WORDS = ['Hand', 'crafted', 'curated', 'kurti', 'collection'];
+const CYCLING_WORDS = ['Hand', 'Crafted', 'Curated', 'Kurti', 'Collection'];
 const WORD_INTERVAL_MS = 240; // Split-second word cadence for inner pages
 const MIN_DISPLAY_MS = 750; // Ensures smooth entrance before exit transition
 
