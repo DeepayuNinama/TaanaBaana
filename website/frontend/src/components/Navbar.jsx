@@ -10,9 +10,9 @@ export default function Navbar() {
           className="inline-flex items-center justify-center hover:opacity-85 transition-opacity duration-300"
         >
           <img
-            src="/logo.png"
+            src="/logo.svg"
             alt="Taana Baana"
-            className="h-10 w-auto object-contain font-main text-2xl font-semibold tracking-tight text-tb-dark"
+            className="h-24 md:h-36 md:p-10 p-4 w-auto object-contain font-main text-2xl font-semibold tracking-tight text-tb-dark"
           />
         </Link>
       </div>

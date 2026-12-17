@@ -263,16 +263,14 @@ export default function Testimonial({ items = TESTIMONIALS }) {
       aria-label="Customer Testimonials"
       className="w-full bg-tb-white py-16 md:py-24"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-4  sm:px-6 md:px-8 space-y-12">
         {/* Centered Section Title & Subtitle */}
-        <div className="text-center space-y-2 max-w-md mx-auto">
-          <h2 className="font-main text-2xl sm:text-3xl font-bold  text-tb-dark">
-            Look Matters
-          </h2>
-          <p className="text-2xl text-tb-dark/75 leading-relaxed">
+        <section className="max-w-2xl space-y-4">
+          <h1 className="font-bold">Look Matters</h1>
+          <p className="text-tb-dark/75 -mt-4">
             And so does the reviews of our happy customers
           </p>
-        </div>
+        </section>
 
         {/* Carousel / 4-Column Row */}
         <div

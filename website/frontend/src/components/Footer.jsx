@@ -7,7 +7,7 @@ const SOCIAL_LINKS = {
   facebook: 'https://facebook.com/',
 };
 
-const BRAND_LOGO = '/logo.png'; // Place file at: frontend/public/logo.png
+const BRAND_LOGO = '/logo.svg'; // Place file at: frontend/public/logo.svg
 const FOOTER_BG_IMAGE = '/footer-texture.jpg'; // Place file at: frontend/public/footer-texture.jpg
 
 export default function Footer() {
@@ -26,7 +26,7 @@ export default function Footer() {
               <img
                 src={BRAND_LOGO}
                 alt="Taana Baana"
-                className="h-12 w-auto object-contain font-main text-2xl font-medium tracking-tight text-tb-dark"
+                className="h-18 w-auto object-contain font-main text-2xl font-medium tracking-tight text-tb-dark"
               />
             </Link>
 

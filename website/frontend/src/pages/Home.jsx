@@ -31,7 +31,7 @@ export default function Home() {
       <div id="collection" className="scroll-mt-28 space-y-16 pt-4">
         {/* Spacious Editorial Header */}
         <section className="max-w-2xl space-y-4">
-          <h1 className="font-bold">Handcrafted Kurti Collection</h1>
+          <h1 className="font-bold">Kurti Collection</h1>
           <p className="text-tb-dark/75 -mt-4">
             Breathable weaves, clean silhouettes, and understated craft designed for everyday ease.
           </p>
